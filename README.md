@@ -5,12 +5,14 @@ ordenar trabajos. Los datos se guardan en **SQLite** con **Prisma 7**.
 
 ## Secciones
 
-Home: intro, hero, servicios, bio, trayectoria, trabajos, clientes y contacto.
-Cada trabajo tiene su página en `/trabajo/<slug>` con portada, galería, texto y
-link a video.
+- **Home** (`/`): logo, descripción breve y tres trabajos que van rotando.
+- **Work** (`/work`): grilla de todos los trabajos publicados.
+  Cada uno tiene su página en `/work/<slug>`: ficha, texto, video embebido
+  (YouTube, Vimeo o Instagram) e imágenes numeradas que se abren en grande.
+- **About** (`/about`): bio, experiencia, disciplinas y clientes.
 
-Los textos fijos (servicios, trayectoria y clientes) están en `src/lib/data.ts`.
-La bio y el contacto están en `src/components/Bio.tsx` y `src/components/Contact.tsx`.
+Los textos fijos (descripción, bio, email, Instagram) están en `src/lib/site.ts`;
+experiencia, disciplinas y clientes en `src/lib/data.ts`.
 
 ## Puesta en marcha
 

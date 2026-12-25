@@ -1,9 +1,10 @@
 export const services: string[] = [
-  "Dirección creativa",
-  "Producción de eventos",
-  "Comisariado artístico",
+  "Creative direction",
+  "Illustration",
+  "Event production",
+  "Curation",
   "Branding",
-  "Gestión cultural",
+  "Cultural management",
 ];
 
 export type TimelineEntry = {
@@ -15,7 +16,7 @@ export type TimelineEntry = {
 
 export const timeline: TimelineEntry[] = [
   {
-    years: "2020 — Hoy",
+    years: "2020 — Present",
     place: "Valencia",
     org: "TRImarchi / Parets Forum / 0800 Don Rouch",
     body: "Producción general y comisariado artístico de TRImarchi by Domestika, el “encuentro” de diseño más grande del mundo (Mar del Plata, +9.000 asistentes), incluyendo su primera edición internacional en 2023 en el Círculo de Bellas Artes de Madrid. Fundador de Parets, plataforma creativa y de gestión cultural detrás de Parets Forum. Dirección creativa y comunicación para 0800 Don Rouch, y dirección creativa, branding y producto para Trinidad y Apparelsy.",
@@ -47,7 +48,7 @@ export const timeline: TimelineEntry[] = [
   {
     years: "2003 — 2006",
     place: "Madrid",
-    org: "Inicios",
+    org: "Early years",
     body: "Diseño gráfico en el I.E.D Madrid. Maquetación y diseño de las guías de negocio y turismo eBiz Guides, en paralelo a colaboraciones freelance con marcas de ropa y skate como diseñador e ilustrador.",
   },
 ];

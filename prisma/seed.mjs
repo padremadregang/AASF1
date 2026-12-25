@@ -16,7 +16,7 @@ const works = [
     slug: "parets-forum",
     title: "Parets Forum",
     category: "Gestión cultural · Festival",
-    year: "2020 — Hoy",
+    year: "2020 — Present",
     client: "Parets",
     cover: "05.jpg",
     videoUrl: "https://www.instagram.com/p/CTm9mS1jdxn/",

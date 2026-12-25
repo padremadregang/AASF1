@@ -197,7 +197,7 @@ export default function WorkEditor({ work }: { work: WorkWithImages }) {
 
         <div>
           <label className="label mb-2 block text-ink-soft">
-            Video (link externo — YouTube, Instagram, Drive, Vimeo…)
+            Video (link de YouTube, Vimeo o Instagram: se muestra embebido)
           </label>
           <input
             value={fields.videoUrl}

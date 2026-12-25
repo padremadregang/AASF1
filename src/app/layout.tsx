@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/arimo";
 import "./globals.css";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Andrés Sbrancia — Dirección creativa y gestión cultural",
-  description:
-    "Portfolio de Andrés Sbrancia: dirección creativa, producción de eventos, comisariado artístico, branding y gestión cultural. Valencia.",
+  title: { default: site.name, template: `%s — ${site.name}` },
+  description: site.description,
   icons: { icon: "/images/as-logo.svg" },
 };
 
@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );
