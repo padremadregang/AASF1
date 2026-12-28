@@ -2,6 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useState } from "react";
+import Media from "@/components/site/Media";
+import { isExternal } from "@/lib/embed";
 
 // Miniaturas numeradas; al hacer clic la imagen se abre grande sobre la página.
 // Flechas del teclado / clic en los laterales para pasar, Esc para cerrar.
@@ -42,11 +44,10 @@ export default function WorkGallery({ images, title }: { images: string[]; title
               aria-label={`Open image ${i + 1} of ${images.length}`}
             >
               <div className="relative aspect-[4/5] overflow-hidden bg-paper-dim">
-                <img
+                <Media
                   src={src}
                   alt=""
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+                  imgClassName="transition duration-700 ease-out group-hover:scale-[1.04]"
                 />
               </div>
               <span className="mt-1 block tabular-nums">{String(i + 1).padStart(2, "0")}</span>
@@ -62,12 +63,21 @@ export default function WorkGallery({ images, title }: { images: string[]; title
           aria-label={title}
           className="animate-fade-in fixed inset-0 z-50 bg-paper/95 [animation-duration:0.4s]"
         >
-          <img
-            key={images[open]}
-            src={images[open]}
-            alt={`${title} — ${open + 1}`}
-            className="animate-fade-in absolute inset-0 m-auto max-h-[88svh] max-w-[calc(100vw-2rem)] object-contain [animation-duration:0.5s] md:max-w-[70vw]"
-          />
+          {isExternal(images[open]) ? (
+            <div
+              key={images[open]}
+              className="animate-fade-in absolute inset-x-0 top-gutter bottom-14 z-10 m-auto w-[min(540px,calc(100vw-2rem))] [animation-duration:0.5s]"
+            >
+              <Media src={images[open]} alt={`${title} — ${open + 1}`} mode="full" className="h-full w-full border-0 bg-paper" />
+            </div>
+          ) : (
+            <img
+              key={images[open]}
+              src={images[open]}
+              alt={`${title} — ${open + 1}`}
+              className="animate-fade-in absolute inset-0 m-auto max-h-[88svh] max-w-[calc(100vw-2rem)] object-contain [animation-duration:0.5s] md:max-w-[70vw]"
+            />
+          )}
           <button onClick={() => step(-1)} aria-label="Previous" className="absolute inset-y-0 left-0 w-1/3 cursor-w-resize" />
           <button onClick={() => step(1)} aria-label="Next" className="absolute inset-y-0 right-0 w-1/3 cursor-e-resize" />
           <div className="absolute inset-x-0 bottom-0 flex justify-between px-gutter pb-gutter">

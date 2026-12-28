@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAuthenticated } from "@/lib/auth";
 import { deleteUpload, saveUpload } from "@/lib/uploads";
+import { normalizeLink } from "@/lib/embed";
 
 export async function POST(req: NextRequest) {
   if (!(await isAuthenticated())) {
@@ -10,10 +11,15 @@ export async function POST(req: NextRequest) {
 
   const form = await req.formData();
   const file = form.get("file");
+  const link = form.get("link");
   const workId = form.get("workId");
   const kind = form.get("kind");
 
-  if (!(file instanceof File) || typeof workId !== "string") {
+  // En lugar de un archivo se puede mandar un link (post de Instagram, YouTube, Vimeo).
+  if (!(file instanceof File) && typeof link !== "string") {
+    return NextResponse.json({ error: "Faltan datos" }, { status: 400 });
+  }
+  if (typeof workId !== "string") {
     return NextResponse.json({ error: "Faltan datos" }, { status: 400 });
   }
 
@@ -22,7 +28,13 @@ export async function POST(req: NextRequest) {
 
   let url: string;
   try {
-    url = await saveUpload(file, workId);
+    if (file instanceof File) {
+      url = await saveUpload(file, workId);
+    } else {
+      const clean = normalizeLink(String(link));
+      if (!clean) throw new Error("El link no es de Instagram, YouTube o Vimeo");
+      url = clean;
+    }
   } catch (err) {
     const message = err instanceof Error ? err.message : "No se pudo subir la imagen";
     return NextResponse.json({ error: message }, { status: 400 });

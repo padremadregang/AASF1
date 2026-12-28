@@ -1,13 +1,13 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Media from "@/components/site/Media";
 import type { WorkCard } from "@/lib/types";
 
 const INTERVAL_MS = 5000;
 
-// Tres trabajos a la vez (izquierda, centro, derecha) que van rotando con un
+// Tres trabajos a la vez (el primero de la lista en el centro) que van rotando con un
 // fundido escalonado. Se detiene al pasar el cursor por encima.
 export default function HomeTriptych({ works }: { works: WorkCard[] }) {
   const [index, setIndex] = useState(0);
@@ -31,9 +31,9 @@ export default function HomeTriptych({ works }: { works: WorkCard[] }) {
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
     >
-      <Slot work={at(0)} delay={0} className="hidden md:col-span-3 md:block" aspect="aspect-[4/5]" />
+      <Slot work={at(1)} delay={0} className="hidden md:col-span-3 md:block" aspect="aspect-[4/5]" />
       <Slot
-        work={at(1)}
+        work={at(0)}
         delay={180}
         className="col-span-12 md:col-span-4 md:col-start-5"
         aspect="aspect-[4/5]"
@@ -75,15 +75,13 @@ function Slot({
       <div className={`relative ${aspect} overflow-hidden bg-paper-dim`}>
         {layers.map((layer, i) =>
           layer.coverImage ? (
-            <img
+            <Media
               key={layer.id}
               src={layer.coverImage}
               alt={layer.title}
-              loading={priority ? "eager" : "lazy"}
-              className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.02] ${
-                i > 0 ? "animate-fade-in" : ""
-              }`}
-              style={i > 0 ? { animationDelay: `${delay}ms` } : undefined}
+              eager={priority}
+              imgClassName="transition-transform duration-[1.6s] ease-out group-hover:scale-[1.02]"
+              className={i > 0 ? "animate-fade-in" : ""}
             />
           ) : null
         )}

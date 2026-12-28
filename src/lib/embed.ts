@@ -27,8 +27,29 @@ export function toEmbed(url: string): Embed | null {
     return id ? { src: `https://player.vimeo.com/video/${id}?dnt=1`, aspect: "aspect-video" } : null;
   }
   if (host === "instagram.com") {
-    const m = u.pathname.match(/^\/(p|reel|tv)\/([\w-]+)/);
+    const m = u.pathname.match(/^\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/);
     return m ? { src: `https://www.instagram.com/${m[1]}/${m[2]}/embed/`, aspect: "aspect-[4/5]" } : null;
   }
   return null;
+}
+
+// ¿Es un link externo (post o video) en lugar de una imagen subida?
+export function isExternal(url: string) {
+  return /^https?:\/\//.test(url);
+}
+
+// Deja el link limpio y estable: sin ?hl=es, &img_index=1, etc.
+export function normalizeLink(url: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(url.trim());
+  } catch {
+    return null;
+  }
+  const host = u.hostname.replace(/^www\./, "");
+  if (host === "instagram.com") {
+    const m = u.pathname.match(/^\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/);
+    return m ? `https://www.instagram.com/${m[1]}/${m[2]}/` : null;
+  }
+  return toEmbed(u.toString()) ? u.toString() : null;
 }

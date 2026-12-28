@@ -15,7 +15,7 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import Image from "next/image";
+import Media from "@/components/site/Media";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
@@ -92,6 +92,25 @@ export default function WorkEditor({ work }: { work: WorkWithImages }) {
     if (galleryInputRef.current) galleryInputRef.current.value = "";
   }
 
+  // Agrega un post de Instagram / video de YouTube como portada o a la galería.
+  async function addLink(kind: "cover" | "gallery", input: HTMLInputElement) {
+    const link = input.value.trim();
+    if (!link) return;
+    const form = new FormData();
+    form.append("link", link);
+    form.append("workId", work.id);
+    form.append("kind", kind);
+    const res = await fetch("/api/admin/upload", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error ?? "No se pudo agregar el link");
+      return;
+    }
+    if (kind === "cover") setCoverImage(data.url);
+    else setImages((prev) => [...prev, data.image]);
+    input.value = "";
+  }
+
   async function deleteImage(id: string) {
     setImages((prev) => prev.filter((img) => img.id !== id));
     await fetch(`/api/admin/images/${id}`, { method: "DELETE" });
@@ -136,7 +155,7 @@ export default function WorkEditor({ work }: { work: WorkWithImages }) {
         <h2 className="label mb-4 text-ink-soft">Portada</h2>
         <div className="relative aspect-video w-full overflow-hidden bg-paper-dim">
           {coverImage && (
-            <Image src={coverImage} alt="" fill className="object-cover" />
+            <Media src={coverImage} alt="" />
           )}
         </div>
         <input
@@ -153,6 +172,10 @@ export default function WorkEditor({ work }: { work: WorkWithImages }) {
         >
           {uploadingCover ? "Subiendo…" : coverImage ? "Cambiar portada" : "Subir portada"}
         </button>
+        <LinkField
+          placeholder="…o pegá un link de Instagram / YouTube para la portada"
+          onAdd={(input) => addLink("cover", input)}
+        />
       </section>
 
       <section className="space-y-5">
@@ -197,7 +220,7 @@ export default function WorkEditor({ work }: { work: WorkWithImages }) {
 
         <div>
           <label className="label mb-2 block text-ink-soft">
-            Video (link de YouTube, Vimeo o Instagram: se muestra embebido)
+            Video (link de YouTube o Vimeo: se muestra embebido junto al texto)
           </label>
           <input
             value={fields.videoUrl}
@@ -265,6 +288,11 @@ export default function WorkEditor({ work }: { work: WorkWithImages }) {
           </button>
         </div>
 
+        <LinkField
+          placeholder="Pegá un link de Instagram / YouTube para sumarlo a la galería"
+          onAdd={(input) => addLink("gallery", input)}
+        />
+
         {images.length === 0 ? (
           <p className="text-ink-soft">Todavía no hay imágenes en la galería.</p>
         ) : (
@@ -314,7 +342,7 @@ function GalleryTile({
       {...attributes}
       {...listeners}
     >
-      <Image src={image.url} alt="" fill className="object-cover" />
+      <Media src={image.url} alt="" />
       <button
         onClick={(e) => {
           e.stopPropagation();
@@ -325,5 +353,34 @@ function GalleryTile({
         Borrar
       </button>
     </div>
+  );
+}
+
+function LinkField({
+  placeholder,
+  onAdd,
+}: {
+  placeholder: string;
+  onAdd: (input: HTMLInputElement) => void;
+}) {
+  const ref = useRef<HTMLInputElement>(null);
+  return (
+    <form
+      className="mb-4 mt-3 flex gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (ref.current) onAdd(ref.current);
+      }}
+    >
+      <input
+        ref={ref}
+        type="url"
+        placeholder={placeholder}
+        className="min-w-0 flex-1 border-b border-line bg-transparent py-2 outline-none focus:border-ink"
+      />
+      <button className="label rounded-full border border-ink px-5 py-2 hover:bg-ink hover:text-paper">
+        Agregar
+      </button>
+    </form>
   );
 }

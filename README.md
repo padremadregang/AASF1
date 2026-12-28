@@ -14,6 +14,13 @@ ordenar trabajos. Los datos se guardan en **SQLite** con **Prisma 7**.
 Los textos fijos (descripción, bio, email, Instagram) están en `src/lib/site.ts`;
 experiencia, disciplinas y clientes en `src/lib/data.ts`.
 
+### Posts de Instagram y videos como imágenes
+
+En el panel, tanto la portada como la galería aceptan, además de archivos, un
+link de Instagram (post, reel), YouTube o Vimeo. Se muestran embebidos: en la
+home, la grilla y las miniaturas el post de Instagram se recorta para que sólo
+se vea la imagen; al abrirlo se ve el post completo (con carrusel).
+
 ## Puesta en marcha
 
 ```bash

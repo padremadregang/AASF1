@@ -1,9 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Reveal from "@/components/site/Reveal";
+import Media from "@/components/site/Media";
 import { getPublishedWorks } from "@/lib/works";
 
 export const dynamic = "force-dynamic";
@@ -21,11 +21,11 @@ export default async function WorkIndex() {
             <Link href={`/work/${work.slug}`} className="group block">
               <div className="relative aspect-[4/5] overflow-hidden bg-paper-dim">
                 {work.coverImage && (
-                  <img
+                  <Media
                     src={work.coverImage}
                     alt={work.title}
-                    loading={i < 6 ? "eager" : "lazy"}
-                    className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+                    eager={i < 6}
+                    imgClassName="transition duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 )}
               </div>

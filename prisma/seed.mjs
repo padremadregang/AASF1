@@ -13,6 +13,22 @@ const force = process.argv.includes("--force");
 
 const works = [
   {
+    // Todo embebido desde Instagram: portada y galería son links a posts.
+    slug: "cardio",
+    title: "CARDIO",
+    category: "Clubbing / Dance Culture",
+    description: "Creación, diseño gráfico, ilustración, comisariado y producción.",
+    cover: "https://www.instagram.com/p/C6JD2NKoP2Q/",
+    links: [
+      "https://www.instagram.com/p/DD0JCwKRTqb/",
+      "https://www.instagram.com/p/DDp_SYYR8XB/",
+      "https://www.instagram.com/p/DDcOpVgxALE/",
+      "https://www.instagram.com/p/DCZwWmDudR2/",
+      "https://www.instagram.com/p/DB9yLPDK4iK/",
+      "https://www.instagram.com/p/C6gDXePKPnm/",
+    ],
+  },
+  {
     slug: "parets-forum",
     title: "Parets Forum",
     category: "Gestión cultural · Festival",
@@ -175,14 +191,19 @@ db.transaction(() => {
       title: work.title,
       slug: work.slug,
       category: work.category,
-      year: work.year,
-      client: work.client,
+      year: work.year ?? null,
+      client: work.client ?? null,
       description: work.description,
-      coverImage: `${base}/${work.cover}`,
+      coverImage: work.cover.startsWith("http") ? work.cover : `${base}/${work.cover}`,
       videoUrl: work.videoUrl ?? null,
       order,
       now,
     });
+
+    if (work.links) {
+      work.links.forEach((link, i) => insertImage.run(randomUUID(), link, i, id));
+      return;
+    }
 
     const files = readdirSync(path.join("public", "images", "works", work.slug))
       .filter((f) => f !== work.cover && /\.(jpe?g|png|webp)$/i.test(f))
