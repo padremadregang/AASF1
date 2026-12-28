@@ -4,25 +4,24 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Reveal from "@/components/site/Reveal";
 import Media from "@/components/site/Media";
-import { getPublishedWorks } from "@/lib/works";
+import { getWorkCards } from "@/lib/works";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Work" };
 
-export default async function WorkIndex() {
-  const works = await getPublishedWorks();
+export default function WorkIndex() {
+  const works = getWorkCards();
 
   return (
     <>
       <Header />
       <main className="mt-24 grid grid-cols-2 gap-x-gutter gap-y-12 px-gutter md:grid-cols-4 lg:grid-cols-6">
         {works.map((work, i) => (
-          <Reveal key={work.id} delay={(i % 6) * 70}>
+          <Reveal key={work.slug} delay={(i % 6) * 70}>
             <Link href={`/work/${work.slug}`} className="group block">
               <div className="relative aspect-[4/5] overflow-hidden bg-paper-dim">
-                {work.coverImage && (
+                {work.cover && (
                   <Media
-                    src={work.coverImage}
+                    src={work.cover}
                     alt={work.title}
                     eager={i < 6}
                     imgClassName="transition duration-700 ease-out group-hover:scale-[1.03]"

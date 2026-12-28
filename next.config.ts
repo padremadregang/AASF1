@@ -1,14 +1,15 @@
 import type { NextConfig } from "next";
 
+// Sitio 100% estático (carpeta out/), pensado para Netlify.
 const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
   turbopack: {
     root: __dirname,
   },
   images: {
-    // Las imágenes subidas se sirven desde una ruta dinámica (/uploads/...).
     unoptimized: true,
   },
-  serverExternalPackages: ["better-sqlite3"],
 };
 
 export default nextConfig;

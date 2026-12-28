@@ -60,7 +60,7 @@ function Slot({
   // La imagen anterior queda debajo mientras la nueva aparece encima.
   const [layers, setLayers] = useState<WorkCard[]>([work]);
   const top = layers[layers.length - 1];
-  if (top.id !== work.id) setLayers([top, work]);
+  if (top.slug !== work.slug) setLayers([top, work]);
 
   useEffect(() => {
     if (layers.length < 2) return;
@@ -74,10 +74,10 @@ function Slot({
     <Link href={`/work/${current.slug}`} className={`group block ${className}`}>
       <div className={`relative ${aspect} overflow-hidden bg-paper-dim`}>
         {layers.map((layer, i) =>
-          layer.coverImage ? (
+          layer.cover ? (
             <Media
-              key={layer.id}
-              src={layer.coverImage}
+              key={layer.slug}
+              src={layer.cover}
               alt={layer.title}
               eager={priority}
               imgClassName="transition-transform duration-[1.6s] ease-out group-hover:scale-[1.02]"
@@ -86,7 +86,7 @@ function Slot({
           ) : null
         )}
       </div>
-      <div key={current.id} className="animate-fade-in mt-2" style={{ animationDelay: `${delay}ms` }}>
+      <div key={current.slug} className="animate-fade-in mt-2" style={{ animationDelay: `${delay}ms` }}>
         <p className="uppercase">{current.title}</p>
         {current.category && <p className="text-ink-soft">{current.category}</p>}
       </div>

@@ -4,16 +4,14 @@ import { notFound } from "next/navigation";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import WorkGallery from "@/components/site/WorkGallery";
-import { prisma } from "@/lib/prisma";
+import { getNextWork, getWork, getWorks } from "@/lib/works";
 import { toEmbed } from "@/lib/embed";
 
-export const dynamic = "force-dynamic";
+// Una página por trabajo, generada al hacer el build.
+export const dynamicParams = false;
 
-async function getWork(slug: string) {
-  return prisma.work.findUnique({
-    where: { slug },
-    include: { images: { orderBy: { order: "asc" } } },
-  });
+export function generateStaticParams() {
+  return getWorks().map((w) => ({ slug: w.slug }));
 }
 
 export async function generateMetadata({
@@ -21,25 +19,17 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const work = await getWork((await params).slug);
-  return { title: work?.title ?? "Work" };
+  return { title: getWork((await params).slug)?.title ?? "Work" };
 }
 
 export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const work = await getWork(slug);
-  if (!work || !work.published) notFound();
+  const work = getWork(slug);
+  if (!work) notFound();
 
-  // Siguiente trabajo publicado (vuelve al primero al final).
-  const all = await prisma.work.findMany({
-    where: { published: true },
-    orderBy: { order: "asc" },
-    select: { slug: true },
-  });
-  const next = all[(all.findIndex((w) => w.slug === slug) + 1) % all.length];
-
-  const images = [work.coverImage, ...work.images.map((i) => i.url)].filter((u): u is string => !!u);
-  const embed = work.videoUrl ? toEmbed(work.videoUrl) : null;
+  const next = getNextWork(slug);
+  const images = [work.cover, ...(work.images ?? [])].filter((u): u is string => !!u);
+  const embed = work.video ? toEmbed(work.video) : null;
 
   return (
     <>
@@ -58,8 +48,8 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
               {p}
             </p>
           ))}
-          {work.videoUrl && !embed && (
-            <a href={work.videoUrl} target="_blank" rel="noopener noreferrer" className="link inline-block">
+          {work.video && !embed && (
+            <a href={work.video} target="_blank" rel="noopener noreferrer" className="link inline-block">
               View video ↗
             </a>
           )}
@@ -81,7 +71,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
           <WorkGallery images={images} title={work.title} />
         </div>
 
-        {next && next.slug !== slug && (
+        {next && (
           <div className="col-span-12 text-right">
             <Link href={`/work/${next.slug}`} className="link">
               Next
