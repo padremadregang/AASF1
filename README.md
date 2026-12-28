@@ -56,3 +56,22 @@ El sitio guarda la base de datos y las imágenes en el disco del servidor, así
 que necesita un hosting con disco persistente (por ejemplo Railway, Render o un
 VPS). En Vercel habría que cambiar SQLite por Postgres y las imágenes por un
 almacenamiento externo.
+
+## Publicar online (Railway)
+
+El sitio guarda la base de datos y las fotos subidas en disco, así que necesita
+un servidor con disco permanente. En Railway:
+
+1. **New Project → Deploy from GitHub repo** y elegí `AASF1`.
+   En *Settings → Source* elegí la rama que querés publicar.
+2. En el servicio: **clic derecho → Attach volume**, con *mount path* `/data`.
+3. En **Variables** agregá:
+   - `DATABASE_URL` = `file:/data/prod.db`
+   - `UPLOADS_DIR` = `/data/uploads`
+   - `ADMIN_PASSWORD` = tu contraseña para `/admin`
+   - `ADMIN_SECRET` = un texto largo y aleatorio
+4. **Settings → Networking → Generate Domain** para tener la dirección pública
+   (después se puede conectar un dominio propio).
+
+Al arrancar (`npm run start:prod`, ver `railway.json`) se aplican las
+migraciones y, si la base está vacía, se cargan los trabajos de ejemplo.

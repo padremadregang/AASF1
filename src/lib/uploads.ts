@@ -5,7 +5,8 @@ import path from "node:path";
 // Las imágenes subidas desde /admin se guardan fuera de /public: Next solo
 // sirve los archivos de /public que existían al hacer el build, así que las
 // servimos con la ruta /uploads/[...path].
-export const UPLOADS_DIR = path.join(process.cwd(), "storage", "uploads");
+// En producción se apunta UPLOADS_DIR a un disco permanente (p. ej. /data/uploads).
+export const UPLOADS_DIR = path.resolve(process.env.UPLOADS_DIR ?? path.join(process.cwd(), "storage", "uploads"));
 export const UPLOADS_URL = "/uploads";
 
 const ALLOWED_TYPES: Record<string, string> = {
