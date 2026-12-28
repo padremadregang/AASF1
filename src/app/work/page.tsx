@@ -18,10 +18,11 @@ export default function WorkIndex() {
         {works.map((work, i) => (
           <Reveal key={work.slug} delay={(i % 6) * 70}>
             <Link href={`/work/${work.slug}`} className="group block">
-              <div className="relative aspect-[4/5] overflow-hidden bg-paper-dim">
+              <div className={`relative aspect-[4/5] overflow-hidden ${work.coverFit === "contain" ? "" : "bg-paper-dim"}`}>
                 {work.cover && (
                   <Media
                     src={work.cover}
+                    fit={work.coverFit}
                     alt={work.title}
                     eager={i < 6}
                     imgClassName="transition duration-700 ease-out group-hover:scale-[1.03]"

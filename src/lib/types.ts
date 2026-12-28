@@ -3,7 +3,8 @@
 // - "https://www.instagram.com/p/…/": post embebido (miniatura recortada).
 // - { "image": "/images/works/x/01.jpg", "link": "https://www.instagram.com/p/…/" }:
 //   la miniatura es el archivo y, al abrirla, se ve el post de Instagram completo.
-export type MediaItem = string | { image: string; link?: string };
+//   Con "fit": "contain" la imagen se ve entera (sin recortar), p. ej. flyers cuadrados.
+export type MediaItem = string | { image: string; link?: string; fit?: "cover" | "contain" };
 
 // Un trabajo tal como está en content/works.json.
 export type Work = {
@@ -20,4 +21,7 @@ export type Work = {
   video?: string;
 };
 
-export type WorkCard = Pick<Work, "slug" | "title" | "category" | "year"> & { cover?: string };
+export type WorkCard = Pick<Work, "slug" | "title" | "category" | "year"> & {
+  cover?: string;
+  coverFit?: "cover" | "contain";
+};

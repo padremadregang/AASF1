@@ -72,12 +72,13 @@ function Slot({
 
   return (
     <Link href={`/work/${current.slug}`} className={`group block ${className}`}>
-      <div className={`relative ${aspect} overflow-hidden bg-paper-dim`}>
+      <div className={`relative ${aspect} overflow-hidden ${current.coverFit === "contain" ? "" : "bg-paper-dim"}`}>
         {layers.map((layer, i) =>
           layer.cover ? (
             <Media
               key={layer.slug}
               src={layer.cover}
+              fit={layer.coverFit}
               alt={layer.title}
               eager={priority}
               imgClassName="transition-transform duration-[1.6s] ease-out group-hover:scale-[1.02]"

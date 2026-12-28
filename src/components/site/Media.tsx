@@ -24,6 +24,7 @@ export default function Media({
   className = "",
   imgClassName = "",
   eager = false,
+  fit = "cover",
 }: {
   src: string;
   alt: string;
@@ -31,7 +32,10 @@ export default function Media({
   className?: string;
   imgClassName?: string;
   eager?: boolean;
+  fit?: "cover" | "contain";
 }) {
+  // "contain": la imagen entera, apoyada abajo del recuadro (alineada con el texto).
+  const fitClass = fit === "contain" ? "object-contain object-bottom" : "object-cover";
   // Video propio: en miniatura se reproduce solo, sin sonido y en bucle.
   if (!isExternal(src) && isVideoFile(src)) {
     return mode === "full" ? (
@@ -44,7 +48,7 @@ export default function Media({
         loop
         playsInline
         preload={eager ? "auto" : "metadata"}
-        className={`absolute inset-0 h-full w-full object-cover ${imgClassName} ${className}`}
+        className={`absolute inset-0 h-full w-full ${fitClass} ${imgClassName} ${className}`}
       />
     );
   }
@@ -55,7 +59,7 @@ export default function Media({
         src={src}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
-        className={`absolute inset-0 h-full w-full object-cover ${imgClassName} ${className}`}
+        className={`absolute inset-0 h-full w-full ${fitClass} ${imgClassName} ${className}`}
       />
     );
   }

@@ -4,7 +4,11 @@
     "title": "CARDIO",
     "category": "Clubbing / Dance Culture",
     "description": "Creación, diseño gráfico, ilustración, comisariado y producción.",
-    "cover": "https://www.instagram.com/p/C6JD2NKoP2Q/",
+    "cover": {
+      "image": "/images/works/cardio/razzmatazz-01.jpg",
+      "link": "https://www.instagram.com/p/C6JD2NKoP2Q/",
+      "fit": "contain"
+    },
     "images": [
       "https://www.instagram.com/p/DD0JCwKRTqb/",
       "https://www.instagram.com/p/DDp_SYYR8XB/",

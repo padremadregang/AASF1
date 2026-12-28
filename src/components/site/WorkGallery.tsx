@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Media from "@/components/site/Media";
 import { isExternal } from "@/lib/embed";
-import { isVideoFile, linkOf, thumbOf } from "@/lib/media";
+import { fitOf, isVideoFile, linkOf, thumbOf } from "@/lib/media";
 import type { MediaItem } from "@/lib/types";
 
 // Miniaturas numeradas; al hacer clic la imagen se abre grande sobre la página.
@@ -45,9 +45,10 @@ export default function WorkGallery({ images, title }: { images: MediaItem[]; ti
               className="group block w-full text-left"
               aria-label={`Open image ${i + 1} of ${images.length}`}
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-paper-dim">
+              <div className={`relative aspect-[4/5] overflow-hidden ${fitOf(item) === "contain" ? "" : "bg-paper-dim"}`}>
                 <Media
                   src={thumbOf(item)}
+                  fit={fitOf(item)}
                   alt=""
                   imgClassName="transition duration-700 ease-out group-hover:scale-[1.04]"
                 />
