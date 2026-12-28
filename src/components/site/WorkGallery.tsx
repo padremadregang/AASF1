@@ -4,10 +4,12 @@
 import { useCallback, useEffect, useState } from "react";
 import Media from "@/components/site/Media";
 import { isExternal } from "@/lib/embed";
+import { isVideoFile, linkOf, thumbOf } from "@/lib/media";
+import type { MediaItem } from "@/lib/types";
 
 // Miniaturas numeradas; al hacer clic la imagen se abre grande sobre la página.
 // Flechas del teclado / clic en los laterales para pasar, Esc para cerrar.
-export default function WorkGallery({ images, title }: { images: string[]; title: string }) {
+export default function WorkGallery({ images, title }: { images: MediaItem[]; title: string }) {
   const [open, setOpen] = useState<number | null>(null);
 
   const close = useCallback(() => setOpen(null), []);
@@ -36,8 +38,8 @@ export default function WorkGallery({ images, title }: { images: string[]; title
   return (
     <>
       <ol className="grid grid-cols-3 gap-x-gutter gap-y-8">
-        {images.map((src, i) => (
-          <li key={src}>
+        {images.map((item, i) => (
+          <li key={thumbOf(item) + i}>
             <button
               onClick={() => setOpen(i)}
               className="group block w-full text-left"
@@ -45,7 +47,7 @@ export default function WorkGallery({ images, title }: { images: string[]; title
             >
               <div className="relative aspect-[4/5] overflow-hidden bg-paper-dim">
                 <Media
-                  src={src}
+                  src={thumbOf(item)}
                   alt=""
                   imgClassName="transition duration-700 ease-out group-hover:scale-[1.04]"
                 />
@@ -63,21 +65,7 @@ export default function WorkGallery({ images, title }: { images: string[]; title
           aria-label={title}
           className="animate-fade-in fixed inset-0 z-50 bg-paper/95 [animation-duration:0.4s]"
         >
-          {isExternal(images[open]) ? (
-            <div
-              key={images[open]}
-              className="animate-fade-in absolute inset-x-0 top-gutter bottom-14 z-10 m-auto w-[min(540px,calc(100vw-2rem))] [animation-duration:0.5s]"
-            >
-              <Media src={images[open]} alt={`${title} — ${open + 1}`} mode="full" className="h-full w-full border-0 bg-paper" />
-            </div>
-          ) : (
-            <img
-              key={images[open]}
-              src={images[open]}
-              alt={`${title} — ${open + 1}`}
-              className="animate-fade-in absolute inset-0 m-auto max-h-[88svh] max-w-[calc(100vw-2rem)] object-contain [animation-duration:0.5s] md:max-w-[70vw]"
-            />
-          )}
+          <Viewer item={images[open]} alt={`${title} — ${open + 1}`} />
           <button onClick={() => step(-1)} aria-label="Previous" className="absolute inset-y-0 left-0 w-1/3 cursor-w-resize" />
           <button onClick={() => step(1)} aria-label="Next" className="absolute inset-y-0 right-0 w-1/3 cursor-e-resize" />
           <div className="absolute inset-x-0 bottom-0 flex justify-between px-gutter pb-gutter">
@@ -91,5 +79,38 @@ export default function WorkGallery({ images, title }: { images: string[]; title
         </div>
       )}
     </>
+  );
+}
+
+// Lo que se ve en grande: post de Instagram / video embebido, video propio o imagen.
+function Viewer({ item, alt }: { item: MediaItem; alt: string }) {
+  const big = linkOf(item) ?? thumbOf(item);
+
+  if (isExternal(big)) {
+    return (
+      <div
+        key={big}
+        className="animate-fade-in absolute inset-x-0 top-gutter bottom-14 z-10 m-auto w-[min(540px,calc(100vw-2rem))] [animation-duration:0.5s]"
+      >
+        <Media src={big} alt={alt} mode="full" className="h-full w-full border-0 bg-paper" />
+      </div>
+    );
+  }
+
+  if (isVideoFile(big)) {
+    return (
+      <div key={big} className="animate-fade-in absolute inset-0 z-10 m-auto flex h-[88svh] w-[calc(100vw-2rem)] items-center justify-center [animation-duration:0.5s] md:w-[70vw]">
+        <Media src={big} alt={alt} mode="full" className="max-h-full max-w-full" />
+      </div>
+    );
+  }
+
+  return (
+    <img
+      key={big}
+      src={big}
+      alt={alt}
+      className="animate-fade-in absolute inset-0 m-auto max-h-[88svh] max-w-[calc(100vw-2rem)] object-contain [animation-duration:0.5s] md:max-w-[70vw]"
+    />
   );
 }

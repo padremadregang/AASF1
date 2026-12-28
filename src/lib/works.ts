@@ -1,5 +1,6 @@
 import works from "../../content/works.json";
 import type { Work, WorkCard } from "@/lib/types";
+import { thumbOf } from "@/lib/media";
 
 // Los trabajos se muestran en el orden del archivo.
 const all = works as Work[];
@@ -9,7 +10,13 @@ export function getWorks(): Work[] {
 }
 
 export function getWorkCards(): WorkCard[] {
-  return all.map(({ slug, title, category, year, cover }) => ({ slug, title, category, year, cover }));
+  return all.map(({ slug, title, category, year, cover }) => ({
+    slug,
+    title,
+    category,
+    year,
+    cover: cover ? thumbOf(cover) : undefined,
+  }));
 }
 
 export function getWork(slug: string): Work | undefined {

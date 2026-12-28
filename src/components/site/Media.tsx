@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
 import { isExternal, toEmbed } from "@/lib/embed";
+import { isVideoFile } from "@/lib/media";
 
 // Muestra una imagen subida o un post/video embebido (Instagram, YouTube, Vimeo).
 //
@@ -31,6 +32,23 @@ export default function Media({
   imgClassName?: string;
   eager?: boolean;
 }) {
+  // Video propio: en miniatura se reproduce solo, sin sonido y en bucle.
+  if (!isExternal(src) && isVideoFile(src)) {
+    return mode === "full" ? (
+      <video src={src} controls autoPlay playsInline className={className} />
+    ) : (
+      <video
+        src={src}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload={eager ? "auto" : "metadata"}
+        className={`absolute inset-0 h-full w-full object-cover ${imgClassName} ${className}`}
+      />
+    );
+  }
+
   if (!isExternal(src)) {
     return (
       <img

@@ -6,6 +6,7 @@ import Footer from "@/components/site/Footer";
 import WorkGallery from "@/components/site/WorkGallery";
 import { getNextWork, getWork, getWorks } from "@/lib/works";
 import { toEmbed } from "@/lib/embed";
+import type { MediaItem } from "@/lib/types";
 
 // Una página por trabajo, generada al hacer el build.
 export const dynamicParams = false;
@@ -28,7 +29,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   if (!work) notFound();
 
   const next = getNextWork(slug);
-  const images = [work.cover, ...(work.images ?? [])].filter((u): u is string => !!u);
+  const images = [work.cover, ...(work.images ?? [])].filter((u): u is MediaItem => !!u);
   const embed = work.video ? toEmbed(work.video) : null;
 
   return (
