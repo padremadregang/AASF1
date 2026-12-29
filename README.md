@@ -4,8 +4,9 @@ Sitio estático hecho con **Next.js 16**, publicado en **Netlify**.
 
 ## Secciones
 
-- **Home** (`/`): logo, descripción breve y tres trabajos que van rotando
-  (el primero de la lista va en el centro).
+- **Home** (`/`): logo, descripción breve y una tira horizontal de portadas
+  a pantalla completa (rueda del ratón, clic, flechas o deslizando). Las portadas
+  se ven mejor en vertical 4:5, idealmente de 1600 × 2000 px.
 - **Work** (`/work`): grilla con todos los trabajos. Cada uno tiene su página
   en `/work/<slug>`: ficha, texto, video e imágenes numeradas que se abren en grande.
 - **About** (`/about`): bio, experiencia, disciplinas y clientes.
